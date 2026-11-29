@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit a Report | Campus Waste</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body" hidden>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">♻</span>
+                <div>
+                    <h2>Campus Waste</h2>
+                    <p>Monitoring System</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="user-dashboard.html" class="nav-link">Dashboard</a>
+                <a href="submit-report.html" class="nav-link active">Submit a Report</a>
+                <a href="my-reports.html" class="nav-link">My Reports</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="login.html" class="nav-link logout-link" id="logoutLink">Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Submit a Report</h1>
+                    <p>Tell us about a waste concern on campus.</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="profile-icon" id="profileIcon">U</div>
+                    <span id="userName">Loading...</span>
+                </div>
+            </header>
+
+            <section class="reports-section form-card">
+                <form id="reportForm">
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <select id="location" required>
+                            <option value="">Loading locations...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Waste Category</label>
+                        <select id="category" required>
+                            <option value="">Choose a category</option>
+                            <option value="recyclable">Recyclable</option>
+                            <option value="biodegradable">Biodegradable</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" rows="5" maxlength="500"
+                                  placeholder="Example: The recycling bin is overflowing."
+                                  required></textarea>
+                    </div>
+
+                    <button type="submit" id="submitButton" class="primary-button">
+                        Submit Report
+                    </button>
+
+                    <p id="reportMessage" class="message" role="status"></p>
+
+                </form>
+            </section>
+
+            <footer class="dashboard-footer">
+                Campus Waste Reporting and Monitoring System
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/submit-report.js"></script>
+
+</body>
+</html>
