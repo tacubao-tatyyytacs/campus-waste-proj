@@ -31,6 +31,27 @@ async function loadLocations() {
     }
 }
 
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+async function uploadPhoto(reportId, photo) {
+    try {
+        const response = await fetch("/api/reports/" + reportId + "/photo", {
+            method: "POST",
+            headers: {
+                "Content-Type": photo.type,
+                "Authorization": authHeader()
+            },
+            body: photo
+        });
+        if (response.ok) return "Photo saved.";
+        const data = await response.json();
+        return "The photo was not saved: " + (data.error || "upload failed.");
+    } catch (error) {
+        return "The photo was not saved because the upload failed.";
+    }
+}
+
 reportForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
@@ -40,6 +61,16 @@ reportForm.addEventListener("submit", async function(event) {
 
     if (locationName === "" || category === "" || description === "") {
         reportMessage.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    const photo = document.getElementById("photo").files[0];
+    if (photo && !PHOTO_TYPES.includes(photo.type)) {
+        reportMessage.textContent = "The photo must be a JPG, PNG, or WebP image.";
+        return;
+    }
+    if (photo && photo.size > MAX_PHOTO_BYTES) {
+        reportMessage.textContent = "The photo is larger than 5 MB. Choose a smaller one.";
         return;
     }
 
@@ -71,7 +102,12 @@ reportForm.addEventListener("submit", async function(event) {
             reportMessage.textContent = data.error || "Could not submit the report.";
         } else {
             reportForm.reset();
-            reportMessage.textContent = "Report submitted. Status: " + data.status;
+            let result = "Report submitted. Status: " + data.status;
+            if (photo) {
+                reportMessage.textContent = "Uploading photo...";
+                result += ". " + await uploadPhoto(data._id, photo);
+            }
+            reportMessage.textContent = result;
         }
     } catch (error) {
         reportMessage.textContent = "Cannot reach the server. Is it running?";

@@ -116,6 +116,38 @@ async function loadList(page) {
     }
 }
 
+let photoAddress = null;
+
+async function showPhoto(report) {
+    const area = byId("photoArea");
+    if (photoAddress) URL.revokeObjectURL(photoAddress);
+    photoAddress = null;
+    if (!report.photoUrl) {
+        area.textContent = "No photo attached.";
+        return;
+    }
+    area.textContent = "Loading photo...";
+
+    try {
+        const response = await fetch("/api/reports/" + report._id + "/photo", {
+            headers: { "Authorization": "Bearer " + sessionStorage.getItem("token") }
+        });
+        if (selectedReport !== report) return;
+        if (!response.ok) throw new Error("Photo unavailable");
+        const file = await response.blob();
+        if (selectedReport !== report) return;
+
+        photoAddress = URL.createObjectURL(file);
+        const image = element("img");
+        image.src = photoAddress;
+        image.alt = "Photo submitted with this report";
+        image.className = "report-photo";
+        area.replaceChildren(image);
+    } catch (error) {
+        if (selectedReport === report) area.textContent = "Could not load the photo.";
+    }
+}
+
 function showDetails(report) {
     selectedReport = report;
 
@@ -161,6 +193,7 @@ function showDetails(report) {
     });
 
     byId("detailPanel").hidden = false;
+    showPhoto(report);
 }
 
 async function openReport(id, message) {

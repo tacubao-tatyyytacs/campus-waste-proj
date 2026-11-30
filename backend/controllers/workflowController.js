@@ -11,6 +11,8 @@ function visibleTo(user) {
   return { reporter: user._id };
 }
 
+exports.visibleTo = visibleTo;
+
 exports.listReports = async (req, res) => {
   const page = Number(req.query.page ?? 1);
   const limit = Number(req.query.limit ?? 10);

@@ -549,3 +549,21 @@ td select {
     line-height: 1.8;
     overflow-wrap: anywhere;
 }
+
+.hint {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--olive);
+}
+
+.photo-area {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--olive);
+}
+
+.report-photo {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: 8px;
+}

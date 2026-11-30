@@ -1,5 +1,6 @@
 const POLICY = [
   "default-src 'self'",
+  "img-src 'self' blob:",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
