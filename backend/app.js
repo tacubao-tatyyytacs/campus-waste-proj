@@ -1,11 +1,12 @@
 const path = require('path');
 const express = require('express');
-const cors = require('cors');
 const errorHandler = require('./middleware/errorHandler');
+const securityHeaders = require('./middleware/securityHeaders');
 
 const app = express();
 
-app.use(cors());
+app.disable('x-powered-by');
+app.use(securityHeaders);
 app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
