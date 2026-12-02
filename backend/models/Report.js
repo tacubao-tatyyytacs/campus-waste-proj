@@ -19,11 +19,7 @@ const reportSchema = new mongoose.Schema(
       lat: { type: Number },
       lng: { type: Number },
     },
-    category: {
-      type: String,
-      enum: ['recyclable', 'biodegradable'],
-      required: true,
-    },
+    category: { type: String, required: true },
     description: { type: String, required: true, trim: true, maxlength: 500 },
     photoUrl: { type: String },
     status: {

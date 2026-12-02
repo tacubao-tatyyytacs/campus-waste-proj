@@ -2,11 +2,13 @@ require('dotenv').config();
 const app = require('./app');
 const connectDB = require('./config/db');
 const seedAdmin = require('./utils/seedAdmin');
+const seedCategories = require('./utils/seedCategories');
 
 const PORT = process.env.PORT || 3000;
 
 connectDB()
   .then(seedAdmin)
+  .then(seedCategories)
   .then(() => {
     app.listen(PORT, (error) => {
       if (error) {

@@ -52,6 +52,30 @@ async function uploadPhoto(reportId, photo) {
     }
 }
 
+async function loadCategories() {
+    if (!sessionStorage.getItem("token")) {
+        return;
+    }
+
+    const select = document.getElementById("category");
+    try {
+        const response = await fetch("/api/categories", {
+            headers: { "Authorization": authHeader() }
+        });
+        if (!response.ok) {
+            throw new Error("Could not load categories");
+        }
+        const categories = await response.json();
+
+        select.replaceChildren(new Option("Choose a category", ""));
+        categories.forEach(function(item) {
+            select.add(new Option(item.name.charAt(0).toUpperCase() + item.name.slice(1), item.name));
+        });
+    } catch (error) {
+        reportMessage.textContent = "Could not load the categories. Refresh the page.";
+    }
+}
+
 reportForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
@@ -117,3 +141,4 @@ reportForm.addEventListener("submit", async function(event) {
 });
 
 loadLocations();
+loadCategories();

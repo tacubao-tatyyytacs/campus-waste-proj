@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories | Campus Waste</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body" data-role="admin" hidden>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">♻</span>
+                <div>
+                    <h2>Campus Waste</h2>
+                    <p>Monitoring System</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="admin.html" class="nav-link">Reports</a>
+                <a href="admin-users.html" class="nav-link">Users</a>
+                <a href="admin-categories.html" class="nav-link active">Categories</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="login.html" class="nav-link logout-link" id="logoutLink">Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Manage Categories</h1>
+                    <p>Choose which waste categories people can pick on reports.</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="profile-icon" id="profileIcon">U</div>
+                    <span id="userName">Loading...</span>
+                </div>
+            </header>
+
+            <section class="reports-section">
+                <form id="categoryForm" class="detail-form">
+                    <div class="form-group">
+                        <label for="categoryName">New category</label>
+                        <input type="text" id="categoryName" maxlength="30" placeholder="Example: hazardous" required>
+                    </div>
+                    <button type="submit" id="addButton" class="primary-button">Add category</button>
+                </form>
+
+                <p id="categoriesMessage" class="message" role="status"></p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Category</th><th>Status</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="categoryRows">
+                            <tr><td colspan="3">Loading categories...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                Campus Waste Reporting and Monitoring System
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/manage-categories.js"></script>
+
+</body>
+</html>

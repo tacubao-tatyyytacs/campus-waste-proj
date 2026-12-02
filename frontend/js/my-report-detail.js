@@ -44,6 +44,12 @@ async function loadLocations() {
     locations.forEach(function(item) {
         select.add(new Option(item.name + " (" + item.landmark + ")", item.name));
     });
+    const categories = await api("/api/categories");
+    const categorySelect = byId("editCategory");
+    categorySelect.replaceChildren(new Option("Choose a category", ""));
+    categories.forEach(function(item) {
+        categorySelect.add(new Option(capitalize(item.name), item.name));
+    });
     locationsLoaded = true;
 }
 

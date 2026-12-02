@@ -1,8 +1,8 @@
 const Report = require('../models/Report');
+const Category = require('../models/Category');
 const LOCATIONS = require('../utils/locations');
 const { removePhotoFile } = require('./photoController');
 
-const CATEGORIES = ['recyclable', 'biodegradable'];
 const isId = (value) => /^[a-f0-9]{24}$/i.test(value);
 
 exports.updateOwnReport = async (req, res) => {
@@ -12,8 +12,8 @@ exports.updateOwnReport = async (req, res) => {
   if (!location || !LOCATIONS.some((item) => item.name === location.name)) {
     return res.status(400).json({ error: 'Please choose a location from the list.' });
   }
-  if (!CATEGORIES.includes(category)) {
-    return res.status(400).json({ error: 'Category must be recyclable or biodegradable.' });
+  if (typeof category !== 'string' || !(await Category.exists({ name: category, active: true }))) {
+    return res.status(400).json({ error: 'Please choose an available category.' });
   }
   if (typeof description !== 'string' || !description.trim() || description.length > 500) {
     return res.status(400).json({ error: 'Description is required and must be 500 characters or fewer.' });

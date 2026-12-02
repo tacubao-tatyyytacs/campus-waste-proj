@@ -13,6 +13,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/reports', require('./routes/report'));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/users', require('./routes/users'));
+app.use('/api/categories', require('./routes/categories'));
 
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 

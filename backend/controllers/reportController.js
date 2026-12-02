@@ -1,7 +1,7 @@
 const Report = require('../models/Report');
+const Category = require('../models/Category');
 const LOCATIONS = require('../utils/locations');
 
-const CATEGORIES = ['recyclable', 'biodegradable'];
 
 exports.listLocations = (req, res) => res.json(LOCATIONS);
 
@@ -39,8 +39,8 @@ exports.createReport = async (req, res) => {
   if (!LOCATIONS.some((item) => item.name === location.name)) {
     return res.status(400).json({ error: 'Please choose a location from the list.' });
   }
-  if (!CATEGORIES.includes(category)) {
-    return res.status(400).json({ error: 'Category must be recyclable or biodegradable.' });
+  if (typeof category !== 'string' || !(await Category.exists({ name: category, active: true }))) {
+    return res.status(400).json({ error: 'Please choose an available category.' });
   }
   if (typeof description !== 'string' || !description.trim()) {
     return res.status(400).json({ error: 'Description is required.' });
