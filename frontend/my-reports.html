@@ -67,9 +67,10 @@
                                 <th>Category</th>
                                 <th>Description</th>
                                 <th>Status</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
-                        <tbody id="reportRows" data-limit="10">
+                        <tbody id="reportRows" data-limit="10" data-columns="6">
                             <tr><td colspan="5">Loading reports...</td></tr>
                         </tbody>
                     </table>
@@ -82,6 +83,41 @@
                 </div>
             </section>
 
+            <section class="reports-section detail-panel" id="detailPanel" hidden>
+                <div class="section-heading">
+                    <h2>Report Details</h2>
+                    <button type="button" id="closeButton" class="primary-button">Close</button>
+                </div>
+
+                <dl id="detailInfo" class="detail-list"></dl>
+                <div id="photoArea" class="photo-area"></div>
+
+                <form id="editForm" class="detail-form">
+                    <div class="form-group">
+                        <label for="editLocation">Location</label>
+                        <select id="editLocation" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCategory">Waste Category</label>
+                        <select id="editCategory" required>
+                            <option value="recyclable">Recyclable</option>
+                            <option value="biodegradable">Biodegradable</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDescription">Description</label>
+                        <textarea id="editDescription" rows="4" maxlength="500" required></textarea>
+                    </div>
+                    <button type="submit" id="saveButton" class="primary-button">Save changes</button>
+                    <button type="button" id="deleteButton" class="primary-button danger-button">Delete report</button>
+                </form>
+
+                <p id="detailMessage" class="message" role="status"></p>
+
+                <h3>Status History</h3>
+                <ul id="historyList" class="history-list"></ul>
+            </section>
+
             <footer class="dashboard-footer">
                 Campus Waste Reporting and Monitoring System
             </footer>
@@ -90,6 +126,7 @@
     </div>
 
     <script src="js/dashboard.js"></script>
+    <script src="js/my-report-detail.js"></script>
     <script src="js/reports.js"></script>
 
 </body>

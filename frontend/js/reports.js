@@ -5,7 +5,7 @@ let currentPage = 1;
 
 function showTableMessage(text) {
     const cell = document.createElement("td");
-    cell.colSpan = 5;
+    cell.colSpan = Number(rows.dataset.columns || 5);
     cell.textContent = text;
     const row = document.createElement("tr");
     row.appendChild(cell);
@@ -34,6 +34,17 @@ function createRow(report) {
     const statusCell = document.createElement("td");
     statusCell.appendChild(badge);
     row.appendChild(statusCell);
+
+    if (typeof openOwnReport === "function") {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = report.status === "Reported" ? "Edit" : "View";
+        button.className = "primary-button small-button";
+        button.addEventListener("click", function() { openOwnReport(report._id); });
+        const actionCell = document.createElement("td");
+        actionCell.appendChild(button);
+        row.appendChild(actionCell);
+    }
 
     return row;
 }

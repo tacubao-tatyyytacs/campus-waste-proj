@@ -16,6 +16,8 @@ function extensionFor(file) {
   return null;
 }
 
+exports.removePhotoFile = (name) => fs.rm(path.join(UPLOAD_DIR, path.basename(name)), { force: true });
+
 exports.uploadPhoto = async (req, res) => {
   if (!isId(req.params.id)) return res.status(400).json({ error: 'Invalid report ID.' });
 
