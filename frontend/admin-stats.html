@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics | Campus Waste</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body" data-role="admin" hidden>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">♻</span>
+                <div>
+                    <h2>Campus Waste</h2>
+                    <p>Monitoring System</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="admin.html" class="nav-link">Reports</a>
+                <a href="admin-stats.html" class="nav-link active">Statistics</a>
+                <a href="admin-users.html" class="nav-link">Users</a>
+                <a href="admin-categories.html" class="nav-link">Categories</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="login.html" class="nav-link logout-link" id="logoutLink">Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Statistics</h1>
+                    <p>See how many reports there are and which locations need the most attention.</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="profile-icon" id="profileIcon">U</div>
+                    <span id="userName">Loading...</span>
+                </div>
+            </header>
+
+            <div class="filter-bar">
+                <button type="button" id="refreshButton" class="primary-button">Refresh</button>
+                <span id="statsMessage" class="message" role="status"></span>
+            </div>
+
+            <section class="stats-section">
+                <div class="stat-card"><p>Total Reports</p><h2 id="statTotal">-</h2><span>All submitted reports</span></div>
+                <div class="stat-card"><p>Reported</p><h2 id="statReported">-</h2><span>Awaiting verification</span></div>
+                <div class="stat-card"><p>Verified</p><h2 id="statVerified">-</h2><span>Confirmed reports</span></div>
+                <div class="stat-card"><p>Collected</p><h2 id="statCollected">-</h2><span>Waste picked up</span></div>
+                <div class="stat-card"><p>Resolved</p><h2 id="statResolved">-</h2><span>Completed reports</span></div>
+            </section>
+
+            <section class="stats-section stats-pair">
+                <div class="stat-card"><p>Unassigned and not resolved</p><h2 id="statUnassigned">-</h2><span>Need a staff member</span></div>
+                <div class="stat-card"><p>Reports in the last 30 days</p><h2 id="statRecent">-</h2><span>Newly submitted</span></div>
+            </section>
+
+            <section class="reports-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Reports by Location</h2>
+                        <p>Locations with the most reports come first. Open means not yet resolved.</p>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Location</th><th>Total</th><th>Open</th><th>Share of all reports</th></tr>
+                        </thead>
+                        <tbody id="locationRows">
+                            <tr><td colspan="4">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="reports-section detail-panel">
+                <div class="section-heading">
+                    <h2>Reports by Category</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Category</th><th>Reports</th><th>Share of all reports</th></tr>
+                        </thead>
+                        <tbody id="categoryRows">
+                            <tr><td colspan="3">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                Campus Waste Reporting and Monitoring System
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/manage-stats.js"></script>
+
+</body>
+</html>

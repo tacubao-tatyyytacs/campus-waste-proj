@@ -576,3 +576,24 @@ td select {
 .danger-button:hover {
     background-color: #6E2E25;
 }
+
+.stats-pair {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 650px;
+}
+
+.bar {
+    display: inline-block;
+    width: 140px;
+    height: 10px;
+    margin-right: 10px;
+    background-color: #EEECE5;
+    border-radius: 6px;
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background-color: var(--sage);
+}
