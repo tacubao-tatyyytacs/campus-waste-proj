@@ -5,6 +5,7 @@ const ACTIONS = [
   'login_failed',
   'login_blocked',
   'register',
+  'register_blocked',
   'role_changed',
   'category_added',
   'category_toggled',

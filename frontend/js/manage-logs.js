@@ -4,6 +4,7 @@ const ACTION_NAMES = {
     login_failed: "Failed login",
     login_blocked: "Login blocked",
     register: "New account",
+    register_blocked: "Registration blocked",
     role_changed: "Role changed",
     category_added: "Category added",
     category_toggled: "Category turned on or off",

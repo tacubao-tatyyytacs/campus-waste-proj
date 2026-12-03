@@ -159,9 +159,9 @@ Use `ADMIN_EMAIL` and `ADMIN_PASSWORD` from your `.env`. To create staff: ask th
 
 ## Project status
 
-**Completed:** registration and login; roles with server-side checks; report submission with photo; my reports (search, edit, delete); staff assignment and status workflow with history; admin pages for users, categories, statistics and logs; search; security headers, login limit and safe error handling; admin password reset tool.
+**Completed:** registration and login; roles with server-side checks; report submission with photo; my reports (search, edit, delete); staff assignment and status workflow with history; admin pages for users, categories, statistics and logs; search; security headers, login and registration limits and safe error handling; admin password reset tool.
 
-**Outstanding or optional:** an admin **Settings** page (listed in the project brief; not built); a rate limit for registration; HTTPS and deployment (production only); alerting on suspicious activity; log retention; a repeatable automated test suite inside the repository; checking responsive layout on real devices. See `docs/SECURITY.md` and `docs/TESTING.md` for details.
+**Outstanding or optional:** an admin **Settings** page (listed in the project brief; not built); HTTPS and deployment (production only); alerting on suspicious activity; log retention; a repeatable automated test suite inside the repository; checking responsive layout on real devices. See `docs/SECURITY.md` and `docs/TESTING.md` for details.
 
 ## Known limitations
 

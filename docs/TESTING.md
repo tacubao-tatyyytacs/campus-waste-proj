@@ -34,7 +34,8 @@
 | Search | 25 | 0 |
 | Admin password reset tool | 3 | 0 |
 | Startup secret check (SEC-16: no secret, 31 and 32 characters, short secret) and removed `admin-check` route | 5 | 0 |
-| **Total** | **297** | **0** |
+| Registration limit (new) | 9 | 0 |
+| **Total** | **306** | **0** |
 
 ## Manual tests you ran (real database)
 
@@ -110,7 +111,7 @@
 | C-01 | Categories: list, add, turn on/off, last one cannot be turned off, forms accept only available ones, old reports stay valid, admin page works | PASSED (simulated). NOT RUN by you |
 | ST-01 | Statistics: totals, per status, all five locations (including zero), ranking, empty database, admin only, page display | PASSED (simulated). NOT RUN by you |
 | L-01 | Logs page shows entries made by your real actions | PASSED (you) |
-| L-02 | 13 actions are logged; no passwords; a failed log write does not break the request; admin only; no edit or delete route; filter and paging | PASSED (simulated) |
+| L-02 | 14 actions are logged; no passwords; a failed log write does not break the request; admin only; no edit or delete route; filter and paging | PASSED (simulated) |
 | L-03 | New log entries use readable text (no IDs) | NOT RUN by you (you saw older entries) |
 
 ### Security
@@ -126,10 +127,11 @@
 | SEC-10 | `npm audit` on the dependencies | RAN, WITH FINDINGS (you, 2026-12-03): 2 moderate findings (`minimatch` denial of service and an escape function that does not match its input), both reached only through the development tool nodemon. No runtime package was listed. Not fixed |
 | SEC-11 | HTTPS | NOT RUN (production step) |
 | SEC-12 | Injection attempts against the real database | NOT RUN |
-| SEC-13 | Many registrations or requests in a short time (abuse) | NOT RUN |
+| SEC-13 | Many requests in a short time on endpoints other than login and registration | NOT RUN (no limit exists on them) |
 | SEC-14 | Broken JSON body gives 400 | PASSED (simulated) |
 | SEC-15 | Password hashes never appear in any response | NOT RUN (reviewed in code only) |
 | SEC-16 | Server refuses to start with a missing or short `JWT_SECRET`; `/api/users/admin-check` no longer exists | PASSED (run with the real `server.js`: no secret and 31 characters stop with the message, 32 characters pass the check and then fail on an unreachable test database; route list inspected). Not yet run by you on your own machine. |
+| SEC-17 | Registration limit: 5 accounts and 20 attempts per hour per address; 6th gets 429 with Retry-After; blocked attempt logged as `register_blocked`; other addresses unaffected | PASSED (simulated, 2026-12-03). Not run by you on the real database. |
 
 ### Frontend
 | ID | Test | Status |
