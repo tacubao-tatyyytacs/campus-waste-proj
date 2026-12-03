@@ -33,7 +33,8 @@
 | System logs | 25 | 0 |
 | Search | 25 | 0 |
 | Admin password reset tool | 3 | 0 |
-| **Total** | **292** | **0** |
+| Startup secret check (SEC-16: no secret, 31 and 32 characters, short secret) and removed `admin-check` route | 5 | 0 |
+| **Total** | **297** | **0** |
 
 ## Manual tests you ran (real database)
 
@@ -128,6 +129,7 @@
 | SEC-13 | Many registrations or requests in a short time (abuse) | NOT RUN |
 | SEC-14 | Broken JSON body gives 400 | PASSED (simulated) |
 | SEC-15 | Password hashes never appear in any response | NOT RUN (reviewed in code only) |
+| SEC-16 | Server refuses to start with a missing or short `JWT_SECRET`; `/api/users/admin-check` no longer exists | PASSED (run with the real `server.js`: no secret and 31 characters stop with the message, 32 characters pass the check and then fail on an unreachable test database; route list inspected). Not yet run by you on your own machine. |
 
 ### Frontend
 | ID | Test | Status |

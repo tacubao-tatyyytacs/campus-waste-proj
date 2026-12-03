@@ -1,4 +1,11 @@
 require('dotenv').config();
+
+const secret = process.env.JWT_SECRET;
+if (!secret || secret.length < 32) {
+  console.error('JWT_SECRET is missing or shorter than 32 characters. Set a long random value in backend/.env.');
+  process.exit(1);
+}
+
 const app = require('./app');
 const connectDB = require('./config/db');
 const seedAdmin = require('./utils/seedAdmin');
