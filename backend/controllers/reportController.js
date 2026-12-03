@@ -2,6 +2,7 @@ const Report = require('../models/Report');
 const { logEvent } = require('../utils/logEvent');
 const Category = require('../models/Category');
 const LOCATIONS = require('../utils/locations');
+const { buildSearch } = require('../utils/search');
 
 
 exports.listLocations = (req, res) => res.json(LOCATIONS);
@@ -13,15 +14,19 @@ exports.listMyReports = async (req, res) => {
     return res.status(400).json({ error: 'Page must be 1 or more, and limit must be from 1 to 50.' });
   }
 
-  const mine = { reporter: req.user._id };
+  const search = buildSearch(req.query.search);
+  if (search.error) return res.status(400).json({ error: search.error });
 
-  const data = await Report.find(mine)
+  const mine = { reporter: req.user._id };
+  const matching = { ...mine, ...search.filter };
+
+  const data = await Report.find(matching)
     .select('location category description status createdAt')
     .sort({ createdAt: -1 })
     .skip((page - 1) * limit)
     .limit(limit);
 
-  const total = await Report.countDocuments(mine);
+  const total = await Report.countDocuments(matching);
 
   const counts = {};
   for (const status of ['Reported', 'Verified', 'Collected', 'Resolved']) {

@@ -56,7 +56,10 @@ async function loadReports(page) {
     }
 
     try {
-        const url = "/api/reports/mine?page=" + page + "&limit=" + rows.dataset.limit;
+        let url = "/api/reports/mine?page=" + page + "&limit=" + rows.dataset.limit;
+        const searchInput = document.getElementById("searchInput");
+        const words = searchInput ? searchInput.value.trim() : "";
+        if (words) url += "&search=" + encodeURIComponent(words);
         const response = await fetch(url, {
             headers: { "Authorization": "Bearer " + token }
         });
@@ -74,7 +77,7 @@ async function loadReports(page) {
         currentPage = result.pagination.page;
 
         if (result.data.length === 0) {
-            showTableMessage("You have no reports yet.");
+            showTableMessage(words ? "No reports match your search." : "You have no reports yet.");
         } else {
             rows.replaceChildren(...result.data.map(createRow));
         }
@@ -96,6 +99,13 @@ async function loadReports(page) {
     } catch (error) {
         showTableMessage("Could not load your reports. Refresh to retry.");
     }
+}
+
+if (document.getElementById("searchButton")) {
+    document.getElementById("searchButton").addEventListener("click", function() { loadReports(1); });
+    document.getElementById("searchInput").addEventListener("keydown", function(event) {
+        if (event.key === "Enter") loadReports(1);
+    });
 }
 
 if (previousButton) {

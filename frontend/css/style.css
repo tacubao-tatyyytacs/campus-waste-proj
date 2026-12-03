@@ -597,3 +597,12 @@ td select {
     height: 100%;
     background-color: var(--sage);
 }
+
+.filter-bar input[type="search"] {
+    padding: 9px;
+    min-width: 260px;
+    border: 1px solid var(--sand);
+    border-radius: 7px;
+    background-color: var(--white);
+    font-size: 14px;
+}

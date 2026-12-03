@@ -89,6 +89,8 @@ async function loadList(page) {
     const status = byId("statusFilter").value;
     let url = "/api/reports?page=" + page + "&limit=" + PAGE_SIZE;
     if (status) url += "&status=" + status;
+    const words = byId("searchInput").value.trim();
+    if (words) url += "&search=" + encodeURIComponent(words);
 
     try {
         const result = await api(url);
@@ -273,6 +275,10 @@ async function loadStaff() {
 
 byId("statusFilter").addEventListener("change", function() { loadList(1); });
 byId("refreshButton").addEventListener("click", function() { loadList(currentPage); });
+byId("searchButton").addEventListener("click", function() { loadList(1); });
+byId("searchInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") loadList(1);
+});
 byId("previousButton").addEventListener("click", function() { loadList(currentPage - 1); });
 byId("nextButton").addEventListener("click", function() { loadList(currentPage + 1); });
 byId("closeButton").addEventListener("click", function() {

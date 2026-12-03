@@ -2,6 +2,7 @@ const Report = require('../models/Report');
 const { logEvent } = require('../utils/logEvent');
 const User = require('../models/user');
 const { NEXT_STATUS, STATUSES } = require('../utils/status');
+const { buildSearch } = require('../utils/search');
 
 const isId = (value) => typeof value === 'string' && /^[a-f0-9]{24}$/i.test(value);
 const notFound = (res) => res.status(404).json({ error: 'Report not found.' });
@@ -21,7 +22,10 @@ exports.listReports = async (req, res) => {
     return res.status(400).json({ error: 'Page must be 1 or more, and limit must be from 1 to 50.' });
   }
 
-  const filter = visibleTo(req.user);
+  const search = buildSearch(req.query.search);
+  if (search.error) return res.status(400).json({ error: search.error });
+
+  const filter = { ...visibleTo(req.user), ...search.filter };
   const { status } = req.query;
   if (status !== undefined) {
     if (!STATUSES.includes(status)) {
