@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const { logEvent } = require('../utils/logEvent');
 const fs = require('fs/promises');
 const path = require('path');
 const Report = require('../models/Report');
@@ -52,6 +53,7 @@ exports.uploadPhoto = async (req, res) => {
     return res.status(409).json({ error: 'The report changed meanwhile. The photo was not saved.' });
   }
 
+  logEvent(req, 'photo_uploaded', `${updated.location.name} report`);
   res.status(201).json({ message: 'Photo saved.' });
 };
 

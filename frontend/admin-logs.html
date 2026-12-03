@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Logs | Campus Waste</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body" data-role="admin" hidden>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">♻</span>
+                <div>
+                    <h2>Campus Waste</h2>
+                    <p>Monitoring System</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="admin.html" class="nav-link">Reports</a>
+                <a href="admin-stats.html" class="nav-link">Statistics</a>
+                <a href="admin-users.html" class="nav-link">Users</a>
+                <a href="admin-categories.html" class="nav-link">Categories</a>
+                <a href="admin-logs.html" class="nav-link active">Logs</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="login.html" class="nav-link logout-link" id="logoutLink">Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>System Logs</h1>
+                    <p>A record of important actions. Logs cannot be edited or deleted here.</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="profile-icon" id="profileIcon">U</div>
+                    <span id="userName">Loading...</span>
+                </div>
+            </header>
+
+            <section class="reports-section">
+                <div class="filter-bar">
+                    <label for="actionFilter">Show</label>
+                    <select id="actionFilter"></select>
+                    <button type="button" id="refreshButton" class="primary-button">Refresh</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Time</th><th>Action</th><th>Who</th><th>Details</th><th>Address</th></tr>
+                        </thead>
+                        <tbody id="logRows">
+                            <tr><td colspan="5">Loading logs...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pager">
+                    <button type="button" id="previousButton" class="primary-button" disabled>Previous</button>
+                    <span id="pageInfo"></span>
+                    <button type="button" id="nextButton" class="primary-button" disabled>Next</button>
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                Campus Waste Reporting and Monitoring System
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/manage-logs.js"></script>
+
+</body>
+</html>

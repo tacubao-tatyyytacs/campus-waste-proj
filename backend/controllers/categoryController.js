@@ -1,4 +1,5 @@
 const Category = require('../models/Category');
+const { logEvent } = require('../utils/logEvent');
 
 const isId = (value) => /^[a-f0-9]{24}$/i.test(value);
 const shape = (category) => ({ _id: category._id, name: category.name, active: category.active });
@@ -22,6 +23,7 @@ exports.createCategory = async (req, res) => {
   }
 
   const category = await Category.create({ name });
+  logEvent(req, 'category_added', category.name);
   res.status(201).json(shape(category));
 };
 
@@ -40,5 +42,6 @@ exports.setActive = async (req, res) => {
   const category = await Category.findByIdAndUpdate(req.params.id, { active }, { returnDocument: 'after' });
   if (!category) return res.status(404).json({ error: 'Category not found.' });
 
+  logEvent(req, 'category_toggled', `${category.name} is now ${active ? 'available' : 'turned off'}`);
   res.json(shape(category));
 };

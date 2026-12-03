@@ -1,4 +1,5 @@
 const User = require('../models/user');
+const { logEvent } = require('../utils/logEvent');
 
 const ROLES = ['user', 'maintenance', 'admin'];
 
@@ -23,5 +24,6 @@ exports.changeRole = async (req, res) => {
     .select('name email role');
   if (!user) return res.status(404).json({ error: 'User not found.' });
 
+  logEvent(req, 'role_changed', `${user.email} is now ${role}`);
   res.json(user);
 };

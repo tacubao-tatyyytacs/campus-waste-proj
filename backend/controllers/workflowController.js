@@ -1,4 +1,5 @@
 const Report = require('../models/Report');
+const { logEvent } = require('../utils/logEvent');
 const User = require('../models/user');
 const { NEXT_STATUS, STATUSES } = require('../utils/status');
 
@@ -71,6 +72,7 @@ exports.assignReport = async (req, res) => {
   report.assignedAt = new Date();
   await report.save();
 
+  logEvent(req, 'report_assigned', `${report.location.name} report to ${staff.email}`);
   res.json({ message: 'Report assigned.', assignedTo: { id: staff._id, name: staff.name } });
 };
 
@@ -92,6 +94,7 @@ exports.updateStatus = async (req, res) => {
     return res.status(409).json({ error: `A ${report.status} report cannot be changed to ${status}.` });
   }
 
+  const previous = report.status;
   const updated = await Report.findOneAndUpdate(
     { ...allowed, status: report.status },
     {
@@ -112,5 +115,6 @@ exports.updateStatus = async (req, res) => {
     return res.status(409).json({ error: 'The report changed meanwhile. Reload and try again.' });
   }
 
+  logEvent(req, 'status_changed', `${updated.location.name} report: ${previous} to ${status}`);
   res.json(updated);
 };

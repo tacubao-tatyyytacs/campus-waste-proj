@@ -1,3 +1,4 @@
+const { logEvent } = require('../utils/logEvent');
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_PER_ACCOUNT = 5;
 const MAX_PER_ADDRESS = 50;
@@ -35,6 +36,7 @@ module.exports = (req, res, next) => {
 
   if (blocked.length) {
     const seconds = Math.ceil((Math.max(...blocked.map((entry) => entry.resetAt)) - now) / 1000);
+    logEvent(req, 'login_blocked', email.slice(0, 100));
     res.set('Retry-After', String(seconds));
     return res.status(429).json({
       error: `Too many login attempts. Try again in ${Math.ceil(seconds / 60)} minute(s).`,

@@ -1,4 +1,5 @@
 const Report = require('../models/Report');
+const { logEvent } = require('../utils/logEvent');
 const Category = require('../models/Category');
 const LOCATIONS = require('../utils/locations');
 
@@ -59,5 +60,6 @@ exports.createReport = async (req, res) => {
     ],
   });
 
+  logEvent(req, 'report_created', `${location.name}, ${category}`);
   res.status(201).json(report);
 };

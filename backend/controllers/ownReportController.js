@@ -1,4 +1,5 @@
 const Report = require('../models/Report');
+const { logEvent } = require('../utils/logEvent');
 const Category = require('../models/Category');
 const LOCATIONS = require('../utils/locations');
 const { removePhotoFile } = require('./photoController');
@@ -35,6 +36,7 @@ exports.updateOwnReport = async (req, res) => {
     return res.status(409).json({ error: 'The report changed meanwhile. Reload and try again.' });
   }
 
+  logEvent(req, 'report_edited', `${updated.location.name} report`);
   res.json(updated);
 };
 
@@ -54,5 +56,6 @@ exports.deleteOwnReport = async (req, res) => {
   }
   if (deleted.photoUrl) await removePhotoFile(deleted.photoUrl);
 
+  logEvent(req, 'report_deleted', `${deleted.location.name} report`);
   res.json({ message: 'Report deleted.' });
 };

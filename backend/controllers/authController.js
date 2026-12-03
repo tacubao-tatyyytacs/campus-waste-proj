@@ -1,4 +1,5 @@
 const bcrypt = require('bcryptjs');
+const { logEvent } = require('../utils/logEvent');
 const jwt = require('jsonwebtoken');
 const User = require('../models/user');
 
@@ -31,6 +32,7 @@ exports.register = async (req, res) => {
   const passwordHash = await bcrypt.hash(password, 10);
 
   const user = await User.create({ name, email, passwordHash });
+  logEvent(req, 'register', user.email, user._id);
 
   res.status(201).json({
     id: user._id,
@@ -51,9 +53,11 @@ exports.login = async (req, res) => {
   const passwordOk = user && (await bcrypt.compare(password, user.passwordHash));
 
   if (!passwordOk) {
+    logEvent(req, 'login_failed', email.trim().toLowerCase().slice(0, 100));
     return res.status(401).json({ error: 'Invalid email or password.' });
   }
 
+  logEvent(req, 'login_success', user.email, user._id);
   res.json({
     token: signToken(user),
     user: { id: user._id, name: user.name, role: user.role },
