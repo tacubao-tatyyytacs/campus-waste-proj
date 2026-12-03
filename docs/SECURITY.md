@@ -37,7 +37,7 @@ Status words: **DONE** (implemented and checked at least by simulation), **PARTL
 
 ## Steps you should do next
 1. Done on 2026-12-03 (see SEC-10). Run `npm audit` again before deployment and after installing or updating packages. On the server install with `npm install --omit=dev`, which leaves out nodemon and its findings. Do not run `npm audit fix --force` just to clear these two findings: it would replace nodemon with an older version.
-2. Done on 2026-12-03: `cors` uninstalled, `admin-check` route deleted, startup check for `JWT_SECRET` added. Restart the server once and check the website still works.
+2. Done on 2026-12-03: `cors` uninstalled, `admin-check` route deleted, startup check for `JWT_SECRET` added. You restarted and checked on 2026-12-03 (TESTING.md SEC-16).
 3. Run the "security checks worth doing once" list at the end of `docs/POSTMAN.md` and note the results in `docs/TESTING.md`.
-4. Registration limit added on 2026-12-03 (SEC-17); try it once yourself (see below).
+4. Registration limit added and tried by you on 2026-12-03 (SEC-17).
 5. Before any real deployment: HTTPS, a strong `JWT_SECRET`, Atlas IP allow-list limited to the server, a database user with only the permissions it needs, `trust proxy` if behind a proxy, and a backup plan for `backend/uploads/`.

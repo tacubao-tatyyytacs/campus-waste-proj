@@ -57,6 +57,12 @@
 | Logs page | Showed real entries (a login and a status change) |
 | Ran the admin password reset tool | You reported it done (logging in with the new password was not separately reported) |
 | Ran `npm audit` in the backend folder | 2 moderate findings, development tool only (see SEC-10) |
+| Browser checklist, 2026-12-03 (you reported everything done and good; the individual screens were not shown to Claude): server start; submit reports with and without a photo; fake image refused; edit, delete and search own reports | Worked |
+| Browser checklist: admin adds and turns off a category; changes a role (cannot change own); assigns staff; statistics match | Worked |
+| Browser checklist: staff sees only assigned reports; skipping a status refused; Resolved needs a note; photo opens | Worked |
+| Browser checklist: user sees Resolved with history and can no longer edit or delete; logs page readable with working filter | Worked |
+| Browser checklist: sixth registration refused and logged; sixth wrong login refused | Worked |
+| Browser checklist: phone-size view of login, submit and My Reports | Looked fine |
 
 ## Test cases
 
@@ -71,7 +77,7 @@
 | A-06 | Wrong password gives 401 with a generic message | PASSED (simulated) |
 | A-07 | Login with an empty body gives 400 | PASSED (you, by accident) and PASSED (simulated) |
 | A-08 | Login or register with an object or number instead of text gives 400 | PASSED (simulated) |
-| A-09 | Five wrong tries give 401, the sixth 429; other accounts not blocked; unblocked after 15 minutes; a correct login resets the count | PASSED (simulated). NOT RUN by you |
+| A-09 | Five wrong tries give 401, the sixth 429; other accounts not blocked; unblocked after 15 minutes; a correct login resets the count | PASSED (simulated). PASSED (you), 2026-12-03: sixth wrong try showed "Too many login attempts" (checklist step 6) |
 | A-10 | Request with no token or a wrong token gives 401 | PASSED (you, wrong token) and PASSED (simulated) |
 | A-11 | A bad or expired token on a page clears it and returns to login | PASSED (simulated) |
 | A-12 | Log Out clears the token and returns to login | PASSED (simulated) |
@@ -82,14 +88,14 @@
 | --- | --- | --- |
 | R-01 | Submit a report on the website; it appears in the admin list | PASSED (you) |
 | R-02 | Five locations accepted; unknown location, `residual`, empty, over-long or numeric inputs refused; fake `reporter` and `status` in the request are ignored | PASSED (simulated) |
-| R-03 | My Reports: own reports only, newest first, paging, bad page or limit gives 400, status counts | PASSED (simulated). NOT RUN by you |
-| R-04 | Attach a photo on the website | NOT RUN |
+| R-03 | My Reports: own reports only, newest first, paging, bad page or limit gives 400, status counts | PASSED (simulated). PASSED (you), 2026-12-03 (checklist step 1) |
+| R-04 | Attach a photo on the website | PASSED (you), 2026-12-03: a JPG/PNG was attached and shown; a report without a photo also worked |
 | R-05 | Photo rules: JPG, PNG, WebP by file content; fake image 400; over 5 MB 413; owner only; once; only before verification; file removed if the save is rejected; unrelated users cannot see it; path tricks blocked; not reachable as a public file | PASSED (simulated) |
-| R-06 | Photo appears in the details panel; messages for no photo and load failure | PASSED (simulated). NOT RUN by you |
+| R-06 | Photo appears in the details panel; messages for no photo and load failure | PASSED (simulated). PASSED (you), 2026-12-03 |
 | R-07 | Edit own report while `Reported`; fake reporter and status ignored; others get 404; after verification 409 | PASSED (simulated) |
 | R-08 | Delete own report; photo file removed; after verification 409 | PASSED (simulated) |
-| R-09 | Edit and delete on the website | NOT RUN |
-| R-10 | Search on My Reports, admin and staff pages: matching, special characters taken literally, 100-character limit, role limits kept, status counts unaffected | PASSED (simulated). NOT RUN by you; real database: see D-05 |
+| R-09 | Edit and delete on the website | PASSED (you), 2026-12-03: edit saved, delete removed the report |
+| R-10 | Search on My Reports, admin and staff pages: matching, special characters taken literally, 100-character limit, role limits kept, status counts unaffected | PASSED (simulated). PASSED (you), 2026-12-03 on the My Reports page (checklist step 1). Admin and staff search pages were not separately reported |
 
 ### Assignment, status and roles
 | ID | Test | Status |
@@ -108,11 +114,11 @@
 ### Categories, statistics, logs
 | ID | Test | Status |
 | --- | --- | --- |
-| C-01 | Categories: list, add, turn on/off, last one cannot be turned off, forms accept only available ones, old reports stay valid, admin page works | PASSED (simulated). NOT RUN by you |
-| ST-01 | Statistics: totals, per status, all five locations (including zero), ranking, empty database, admin only, page display | PASSED (simulated). NOT RUN by you |
+| C-01 | Categories: list, add, turn on/off, last one cannot be turned off, forms accept only available ones, old reports stay valid, admin page works | PASSED (simulated). PASSED (you), 2026-12-03: category added, turned off and missing from the form (checklist step 2) |
+| ST-01 | Statistics: totals, per status, all five locations (including zero), ranking, empty database, admin only, page display | PASSED (simulated). PASSED (you), 2026-12-03: counts matched the reports created |
 | L-01 | Logs page shows entries made by your real actions | PASSED (you) |
 | L-02 | 14 actions are logged; no passwords; a failed log write does not break the request; admin only; no edit or delete route; filter and paging | PASSED (simulated) |
-| L-03 | New log entries use readable text (no IDs) | NOT RUN by you (you saw older entries) |
+| L-03 | New log entries use readable text (no IDs) | PASSED (you), 2026-12-03: new entries were readable (checklist step 5) |
 
 ### Security
 | ID | Test | Status |
@@ -130,8 +136,8 @@
 | SEC-13 | Many requests in a short time on endpoints other than login and registration | NOT RUN (no limit exists on them) |
 | SEC-14 | Broken JSON body gives 400 | PASSED (simulated) |
 | SEC-15 | Password hashes never appear in any response | NOT RUN (reviewed in code only) |
-| SEC-16 | Server refuses to start with a missing or short `JWT_SECRET`; `/api/users/admin-check` no longer exists | PASSED (run with the real `server.js`: no secret and 31 characters stop with the message, 32 characters pass the check and then fail on an unreachable test database; route list inspected). Not yet run by you on your own machine. |
-| SEC-17 | Registration limit: 5 accounts and 20 attempts per hour per address; 6th gets 429 with Retry-After; blocked attempt logged as `register_blocked`; other addresses unaffected | PASSED (simulated, 2026-12-03). Not run by you on the real database. |
+| SEC-16 | Server refuses to start with a missing or short `JWT_SECRET`; `/api/users/admin-check` no longer exists | PASSED (run with the real `server.js` by script; route list inspected). PASSED (you), 2026-12-03: the server started normally with your real `.env` (checklist step 0) |
+| SEC-17 | Registration limit: 5 accounts and 20 attempts per hour per address; 6th gets 429 with Retry-After; blocked attempt logged as `register_blocked`; other addresses unaffected | PASSED (simulated, 2026-12-03). PASSED (you), 2026-12-03: the sixth registration was refused and logged (checklist step 6) |
 
 ### Frontend
 | ID | Test | Status |
@@ -139,7 +145,7 @@
 | F-01 | Login, registration, dashboard and report form work in a browser | PASSED (you) |
 | F-02 | Admin and staff pages work in a browser | PASSED (you) |
 | F-03 | Loading, empty, error and success messages (server down, refused actions) | PASSED (simulated) |
-| F-04 | Layout on phone and tablet widths (the CSS has rules for narrow screens; never viewed) | NOT RUN |
+| F-04 | Layout on phone and tablet widths (the CSS has rules for narrow screens; never viewed) | PASSED (you), 2026-12-03, in the browser phone-size view (F12 device mode); not tested on a real phone |
 | F-05 | Other browsers, keyboard-only use, screen reader | NOT RUN |
 
 ### Database
@@ -148,8 +154,8 @@
 | D-01 | Server connects to MongoDB Atlas at start | PASSED (you) |
 | D-02 | The database itself refuses two accounts with the same email (unique index) | NOT RUN |
 | D-03 | Real create and read of users, reports with history, and logs | PASSED (you), through W-01 to W-05 and L-01 |
-| D-04 | Categories are created in the real database when the server starts | NOT RUN (you restarted the server after this was added and reported no error, but the categories were not checked) |
-| D-05 | Statistics queries, search patterns, sorted paging and the photo update condition on the real database | NOT RUN |
+| D-04 | Categories are created in the real database when the server starts | PASSED (you), 2026-12-03: categories exist in the real database and appear in the form |
+| D-05 | Statistics queries, search patterns, sorted paging and the photo update condition on the real database | PARTLY (you), 2026-12-03: statistics, search and paging worked on the real database through the website. Photo update condition not separately checked |
 
 ## Problems found and fixed during development
 
